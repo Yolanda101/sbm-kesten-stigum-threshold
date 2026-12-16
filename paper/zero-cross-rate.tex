@@ -1,0 +1,177 @@
+\section{Optimal overlap when the cross-community edge rate vanishes}
+\label{sec:ks-endpoint}
+
+For two label vectors $x,y\in\{1,\ldots,q\}^n$, write
+\[
+ {\rm ov}(x,y)=\frac1n\max_{\pi\in S_q}\sum_{v=1}^n
+          {\bf1}\{x_v=\pi(y_v)\}.
+\]
+Let $R_n(a,b)$ be the supremum of the expected overlap over all
+estimators based on the observed graph, with independent randomization
+allowed. We consider either independent uniform labels or a uniform
+assignment of exactly $n/q$ vertices to each group in the balanced model
+($q\mid n$). Let $\theta(u)$ be the survival probability of a Poisson
+branching process with mean $u$. It is the largest solution in $[0,1]$
+of $\theta=1-\exp(-u\theta)$, and vanishes for $u\leq 1$.
+The weak-recovery criterion $a>q$ at $b=0$ appears in E.~Abbe,
+\emph{Community Detection and Stochastic Block Models: Recent
+Developments}, JMLR 18(177), 2017, pp.~55--56. We give the limiting
+optimal overlap on both sides of that threshold.
+
+\begin{theorem}\label{thm:ks-endpoint}
+Fix $q\geq2$ and suppose $a_n\geq0$ tends to $a<\infty$. Under either
+label prior,
+\[
+ \lim_{n\to\infty}R_n(a_n,0)
+      =\frac1q+\left(1-\frac1q\right)\theta(a/q).
+\]
+A connected-component algorithm achieves this limit in probability.
+For every sequence of estimators, the probability of exceeding the
+displayed limit by any fixed $\varepsilon>0$ tends to zero.
+\end{theorem}
+
+\begin{proof}
+Put $d_0=a/q$, and let $N_j$ denote the size of true class $j$.
+Under either prior, $N_j/n\to 1/q$ in probability. Given the labels,
+the $q$ induced graphs on the classes are independent
+Erd\H{o}s--R\'enyi graphs with edge probability $a_n/n$, and every
+connected component has a single true label. Write $M_{j,s}$ for the
+number of components of size $s$ in class $j$, and
+$p_s=\mathbb P(|\mathcal T|=s)$ for a Poisson$(d_0)$ branching tree
+$\mathcal T$. For each fixed $s,j$,
+\[
+ \frac{sM_{j,s}}n\xrightarrow{\mathbb P}\frac{p_s}q,
+ \qquad \sum_{s\geq1}p_s=1-\theta(d_0).
+\]
+Within each class the largest component has asymptotic size
+$\theta(d_0)n/q+o_{\mathbb P}(n)$ and the second largest has size
+$o_{\mathbb P}(n)$. The two Erd\H{o}s--R\'enyi inputs are local convergence
+in probability and the giant component theorem
+(R.~van der Hofstad, \emph{Random Graphs and Complex Networks}, Vol.~2,
+Theorems 2.18 and 2.34, Cambridge University Press, 2024).
+For clarity, the fixed-parameter statements extend to $a_nN_j/n\to d_0$:
+sandwich the graphs using common uniforms at means
+$(d_0-\eta)_+$ and $d_0+\eta$. Both the largest size and the number
+of vertices in components of size at least $s$ are increasing. The
+branching-process probabilities for fixed $s$ and the function $\theta$
+are continuous. Taking differences at $s,s+1$ gives the asserted
+size counts. The second-largest size divided by $N_j$ is at most
+the fraction in components of size at least $K$ minus the fraction
+in the largest, plus $K/N_j$. Let $K\to\infty$ to obtain its limit.
+Conditioning on any deterministic sequence $N_j/n\to1/q$ gives the
+same conclusions for the random class sizes.
+
+We next bound the advantage from the final choice of permutation in
+the overlap. Fix $K$. Condition on the graph, the estimator's independent
+random seed, the true labels of components of size greater than $K$,
+and the counts $(M_{j,s})_{j\leq q,s\leq K}$. For each $s\leq K$,
+the class labels on the size-$s$ components form a uniform permutation
+of a multiset with those counts. These permutations are conditionally
+independent across sizes. Indeed, if $m$ is the number of observed
+edges and $p=a_n/n\in(0,1)$, the likelihood of any compatible
+assignment of labels to components is
+\[
+ p^m(1-p)^{\,\sum_j \binom{N_j}{2}-m}.
+\]
+Our conditioning fixes every $N_j$, and the prior is constant on the
+remaining assignments in either model. When $p=0$ the same conclusion
+follows directly from the uniform prior.
+
+For a fixed permutation $\pi$ let $S_\pi$ count correctly matched
+vertices in components of size at most $K$. Write
+$m_s=\sum_j M_{j,s}$. Each vertex in a size-$s$ component with $m_s>0$
+matches with conditional probability at most $\max_j M_{j,s}/m_s$.
+Thus its contribution, summed over all such components, gives
+\[
+ \mathbb E[S_\pi\mid\text{conditioning}]
+       \leq \sum_{s\leq K}s\,\max_j M_{j,s}.
+\]
+Exposing one component label at a time yields a Doob martingale.
+Two possible choices for the next label can be coupled by transposing
+two component labels in a uniform permutation of distinguishable tokens.
+Such a swap changes $S_\pi$ by at most $2s$. Hence the conditional
+variance is at most $4\sum_{s\leq K}s^2m_s\leq4Kn$. By Chebyshev's
+inequality and a union bound over the fixed $q!$ permutations, the
+maximum centered score is $o_{\mathbb P}(n)$ for fixed $K$, uniformly
+in the estimator. Giving full credit for every vertex outside the
+small components gives an upper bound for the overlap of
+\[
+ 1-\sum_{s\leq K}\frac{s m_s}{n}
+   +\sum_{s\leq K}\frac{s\max_j M_{j,s}}n+o_{\mathbb P}(1).
+\]
+First let $n\to\infty$ and then $K\to\infty$. The desired upper bound
+in probability follows, and boundedness gives the upper bound in mean.
+
+If $d_0>1$, with probability tending to one the $q$ largest components
+are the giants of the $q$ different true groups. Assign them distinct
+labels. Give each remaining vertex an independent uniform label.
+Match the giant labels to their true classes. Under this permutation
+each remaining vertex is correct with probability $1/q$, independently
+given the graph and the true labels. The law of large numbers proves
+the matching lower bound. If $d_0\leq1$, independent uniform predictions
+already achieve the limiting overlap $1/q$. These algorithms also allow
+balanced predictions if required: each predicted class has
+$n/q+o_{\mathbb P}(n)$ vertices, so reassigning $o_{\mathbb P}(n)$
+predictions enforces the desired counts.
+\end{proof}
+
+\paragraph{An upper bound throughout the assortative parameter range.}
+For fixed $a\geq b\geq0$ and either of the two priors,
+\[
+ \limsup_{n\to\infty} R_n(a,b)
+ \leq \frac1q+\left(1-\frac1q\right)
+                 \theta\!\left(\frac{a-b}{q}\right).
+\]
+In particular, $a-b\leq q$ precludes weak recovery even with unrestricted
+computation. To prove the bound, take a block model $H$ with parameters
+$((a-b)/(1-b/n),0)$ and independently superimpose
+$G(n,b/n)$. For a within-class pair the union has edge probability
+$1-(1-b/n)(1-(a-b)/(n(1-b/n)))=a/n$, while a cross-class pair has
+probability $b/n$. Edge decisions remain independent conditional on the
+labels. Any estimator for the union therefore gives a randomized
+estimator based on $H$ with identical expected overlap. Apply
+Theorem~\ref{thm:ks-endpoint}. Since $\rho=a/q$ at $b=0$, this settles
+the information and algorithmic thresholds on that boundary, including
+equality. For $b>0$ the bound concerns the stated slice of parameters.
+
+\paragraph{Finite-graph pair posteriors.}
+The exchangeability used above also gives an exact finite computation.
+For components $C$ form
+\[
+ F(x_1,\ldots,x_q)=\prod_C\bigg(\sum_{j=1}^q x_j^{|C|}\bigg).
+\]
+The coefficient of $x_1^{t_1}\cdots x_q^{t_q}$ counts assignments
+with class totals $t=(t_1,\ldots,t_q)$. For the independent prior
+and $0<p<1$, multiply each coefficient by
+$(1-p)^{\sum_j \binom{t_j}{2}}$ and sum them to get a normalizing
+constant up to factors common to all assignments. For the balanced
+prior simply extract the coefficient at $t_j=n/q$ for every $j$.
+For vertices in different components $C_1,C_2$, replace their two
+factors by $\sum_j x_j^{|C_1|+|C_2|}$ and repeat the same operation.
+The ratio to the original result is the posterior probability that
+the two labels agree. For vertices in the same component it is one.
+Multiplication by successive component factors gives a finite dynamic
+program with polynomially many states when $q$ is fixed.
+
+\paragraph{A six-vertex exact check.}
+In the balanced case $n=6,q=3,b=0$, set $p=a/6$. The planted blocks
+are three pairs, so the observation is a partial matching with
+$J\sim{\rm Binomial}(3,p)$ edges. Given the graph, complete its
+matching uniformly on the remaining vertices. The following finite
+enumeration gives the maximum posterior expected overlap:
+\[
+ \begin{array}{c|rrrr}
+  J&0&1&2&3\\ \hline
+  \text{all predictions} &19/30&5/6&1&1\\
+  \text{balanced predictions}&3/5&7/9&1&1
+ \end{array}
+\]
+For reproducibility, enumerate the $90$ balanced label vectors $y$
+and the $729$ possible predictions $x$. For each partial matching
+$H$ take the mean of the overlap over those $y$ constant on every
+edge of $H$, and maximize over the allowed $x$. There are respectively
+$1,15,45,15$ distinct graphs in the four columns. Averaging the first
+row of scores over $J$ gives $(19+18p-3p^2-4p^3)/30$. At $p=1/2$
+the two optimal accuracies are $107/120$ and $13/15$. Thus, even with
+a balanced prior, imposing exact balance on predictions can change
+the optimal overlap at finite $n$.

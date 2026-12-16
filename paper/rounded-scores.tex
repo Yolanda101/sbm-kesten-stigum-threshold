@@ -1,0 +1,77 @@
+\section{Recovery from thresholded polynomial scores}
+\label{sec:rounded-scores}
+
+Thresholding a polynomial in the edges can increase its exact Boolean degree. We quantify the effect of thresholding when the normalized scores have a margin. The result allows a clustering algorithm to disagree with its thresholded scores on a controlled proportion of pairs.
+
+Write $P$ for the planted joint law of the graph $G$ and the labels $\sigma$, and $Q$ for the reference graph law. Put
+\[
+ T_{ij}=q\mathbf 1_{\{\sigma_i=\sigma_j\}}-1,
+ \qquad B_{ij}(G)=\frac{dP_G}{dQ}(G)\,\mathbb E_P[T_{ij}\mid G],
+ \qquad b_D=\max_{i<j}\|\Pi_D B_{ij}\|_{L^2(Q)}.
+\]
+Here $P_G$ denotes the planted graph marginal and $\Pi_D$ is the orthogonal projection onto polynomials of degree at most $D$ in the edge indicators. For a predicted labeling $\widehat\sigma$ define
+\[
+ H_{ij}=\mathbf 1_{\{\widehat\sigma_i=\widehat\sigma_j\}},\qquad
+ O=\max_{\pi\in S_q}\frac1n\sum_{i=1}^n
+          \mathbf 1_{\{\widehat\sigma_i=\pi(\sigma_i)\}}.
+\]
+The estimator and its scores can use a shared random seed independent of $(\sigma,G)$. All probability statements below include this seed. Let $I<J$ denote a uniformly sampled unordered pair independent of all other randomness.
+
+\paragraph{A polynomial for a threshold.}
+For every $0<\gamma\leq 1$ and integer $m\geq0$ there is a real polynomial $p$ with degree at most $m$ such that $0\leq p(x)\leq1$ on $[-1,1]$ and
+\begin{equation}
+ \sup_{\gamma\leq |x|\leq1}
+       |p(x)-\mathbf 1_{\{x\geq0\}}|
+    \leq \exp\{-m\gamma/(96\pi)\}.
+ \label{eq:ks18-margin-poly}
+\end{equation}
+To see this, let $t=\lceil 4\pi/\gamma\rceil$ and convolve the even $2\pi$-periodic step $h(\theta)=\mathbf 1_{\{\cos\theta\geq0\}}$ with
+\[
+ K_t(u)=\frac1t\left|\sum_{j=0}^{t-1}e^{iju}\right|^2
+ =\frac{\sin^2(tu/2)}{t\sin^2(u/2)}
+\]
+using normalized measure $du/(2\pi)$ on $[-\pi,\pi]$. By expanding the squared modulus, $K_t$ is nonnegative, has integral one, and has trigonometric degree $t-1$. Its convolution with $h$ is even and takes values in $[0,1]$. Since $\cos(j\theta)$ is a degree-$j$ polynomial in $\cos\theta$, the convolution equals $u_0(\cos\theta)$ for a real polynomial $u_0$ of degree at most $t-1$. For $|\cos\theta|\geq\gamma$, the nearest discontinuity of $h$ is at circular distance at least $\arcsin\gamma\geq\gamma$. Using $\sin(|u|/2)\geq |u|/\pi$ for $|u|\leq\pi$ gives
+\[
+ |u_0(\cos\theta)-h(\theta)|\leq
+ \frac1{2\pi}\int_{\gamma\leq |u|\leq\pi} K_t(u)\,du
+ \leq \frac{\pi}{t\gamma}\leq\frac14.
+\]
+If $m\geq t-1$, take the largest odd integer $r\leq m/(t-1)$, so $r\geq m/(3(t-1))$. The binomial majority probability
+$A_r(v)=\Pr\{\operatorname{Bin}(r,v)>r/2\}$ is a polynomial of degree at most $r$ and belongs to $[0,1]$ for $v\in[0,1]$. For $v\leq 1/4$ its value is at most $e^{-r/8}$ by Hoeffding's inequality. Symmetry gives the same bound for $1-A_r(v)$ when $v\geq3/4$. Thus $p=A_r\circ u_0$ satisfies \eqref{eq:ks18-margin-poly}, since $t-1\leq4\pi/\gamma$. If $m<t-1$, the constant $p=1/2$ satisfies the claimed bound.
+
+\paragraph{Margin transfer theorem.}
+Suppose that for each pair and each seed the score $f_{ij}(G)$ is a polynomial of degree at most $k\geq1$ and satisfies $|f_{ij}(G)|\leq1$ on the graph cube. Define
+\[
+ \delta_\gamma=\Pr_P\{|f_{IJ}(G)|<\gamma\},\qquad
+ \eta=\Pr_P\{H_{IJ}\ne\mathbf 1_{\{f_{IJ}(G)\geq0\}}\}.
+\]
+For any nonnegative degree budget $D$ let $m=\lfloor D/k\rfloor$. Then
+\begin{align}
+ \mathbb E_P[(O-1/q)^2]
+ &\leq \frac{q-1}{n}
+ +\left(1-\frac1n\right)
+ \left[b_D+(q-1)\left(\delta_\gamma+\eta+
+                    e^{-m\gamma/(96\pi)}\right)\right].
+ \label{eq:ks18-margin-recovery}
+\end{align}
+Indeed $g_{ij}=p(f_{ij})$ has degree at most $D$ and $Q$-norm at most one for each seed. Therefore
+$|\mathbb E_P[T_{ij}g_{ij}]|\leq b_D$ by projection and Cauchy--Schwarz, also after averaging over the seed. Applying \eqref{eq:ks18-margin-poly} on $|f_{IJ}|\geq\gamma$ gives
+\[
+ \mathbb E_P|H_{IJ}-g_{IJ}|
+ \leq \eta+\delta_\gamma+e^{-m\gamma/(96\pi)}.
+\]
+To pass to vertex overlap, write $C_{ab}=n^{-1}\#\{i:\sigma_i=a,\widehat\sigma_i=b\}$, $c_b=\sum_a C_{ab}$ and $M_{ab}=C_{ab}-c_b/q$.
+For every realization, Cauchy--Schwarz applied to a maximizing permutation gives
+\[
+ (O-1/q)^2\leq q\sum_{a,b}M_{ab}^2
+ =\frac{1}{n^2}\sum_{i,j} T_{ij}H_{ij}.
+\]
+The diagonal contributes $(q-1)/n$. For a random off-diagonal pair, use $|T_{IJ}|\leq q-1$ and the preceding two estimates. This proves \eqref{eq:ks18-margin-recovery}.
+
+In the strict subcritical regime covered by the pair likelihood theorem, a budget $D=\lfloor cn\rfloor$ for a sufficiently small fixed $c>0$ gives $b_D=O(n^{-1/2})$. If $k=o(n\gamma)$ and $\eta+\delta_\gamma=o(1)$, then $O\to1/q$ in mean square. Conversely, an estimator satisfying $\liminf\mathbb E_P[O-1/q]\geq\varepsilon>0$ forces
+\[
+ \liminf_{n\to\infty}(\eta+\delta_\gamma)
+       \geq \frac{\varepsilon^2}{q-1}
+ \qquad\text{whenever } k=o(n\gamma).
+\]
+The uniform bound on the score specifies the scale of $\gamma$. Small-margin mass and score disagreement are measured under the planted distribution. A polynomial-time rule whose pair decisions lack these approximation and margin properties lies outside this conclusion.

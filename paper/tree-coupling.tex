@@ -1,0 +1,67 @@
+\section{An unrestricted impossibility region for both signs}
+\label{sec:tree-coupling}
+
+Suppose that $q\ge2$ is fixed, the labels are independent and uniform, and
+$a,b>0$ are fixed. Write $O_n$ for the fraction correctly labeled after
+the best permutation. Every randomized estimator based on the graph satisfies
+\[
+   |a-b|\le q
+   \quad\Longrightarrow\quad
+   \mathbb E O_n\longrightarrow 1/q,\qquad
+   \Pr\{O_n\ge 1/q+\varepsilon\}\longrightarrow0
+   \quad(\varepsilon>0).
+\]
+This sufficient condition follows from a classical tree coupling and the
+graph-to-tree reduction. It supplies an unrestricted statement in part of
+the parameter region of Problem~18. Indeed,
+$d|\lambda|=|a-b|/q$ and $|\lambda|<1$ in this model.
+
+On a Poisson Galton--Watson tree of mean $d$, give the root a uniform
+label and broadcast along each edge using the transition matrix
+$K(i,j)=(1-\lambda)/q+\lambda\mathbf 1_{i=j}$. The tree is observed.
+For any two distinct parent labels $i,j$, the total variation distance
+between the corresponding rows is $|\lambda|$: only entries $i$ and $j$
+differ. Fix two different root labels and use the same random tree in the
+two broadcasts. Equal parents use identical offspring labels. For each
+child of unequal parents, use a maximal coupling of the appropriate rows,
+independent from child to child. By Poisson thinning, the descendants whose
+labels disagree form a Galton--Watson process of mean
+$\mu=d|\lambda|$. If $s_r$ is its probability of reaching generation $r$,
+\[
+ s_0=1,\qquad s_{r+1}=1-e^{-\mu s_r}.
+\]
+The joint laws of the tree and its generation-$r$ labels for any two
+root hypotheses have total variation distance at most $s_r$. When
+$\mu<1$, $s_r\le\mu^r$. At $\mu=1$, the bound $s_r\le2/(r+2)$
+follows from $(1-e^{-x})^{-1}\ge x^{-1}+1/2$ for $x>0$,
+equivalently $2\tanh(x/2)\le x$.
+
+In either case the posterior law of the root converges in expected total
+variation to the uniform law. Indeed, the joint law of root and boundary
+observation differs in total variation by at most $s_r$ from the product
+of its marginals, by averaging the pairwise bound over the root hypotheses.
+Entropy continuity on the fixed $q$-point alphabet gives vanishing mutual
+information, which is tree nonreconstruction. Theorem~38 and its
+finite-label implication (227) in
+\href{https://doi.org/10.1007/s00220-023-04851-1}{Gu and Polyanskiy,
+\emph{Communications in Mathematical Physics} 404 (2023), 769--831}
+transfer this conclusion to the symmetric SBM. Their Theorem~7 gives a
+stronger sufficient condition using entropy contraction.
+
+For clarity about the success-probability criterion, reveal the true labels
+of $m$ uniformly sampled vertices, with replacement, and use these labels
+to select the permutation of an estimator that maximizes agreement on the
+sample. Conditional on the true and estimated label vectors, each
+permutation's signed error in estimating its population accuracy is an
+average of centered variables of range one. Hoeffding's inequality and
+the maximum over $q!$ permutations bound the expected loss from selecting
+the empirical maximizer by $O_q(m^{-1/2})$. On a fresh uniform vertex,
+label symmetry gives a uniform marginal posterior given the graph.
+For fixed $m$, (227) and Pinsker's inequality imply that the revealed
+labels improve this vertex's success probability by $o_n(1)$, uniformly
+over decisions. Repeated sampled indices and a collision with the fresh
+vertex have probability $O(m^2/n)$. Thus
+$\limsup_n\mathbb E O_n\le1/q+O_q(m^{-1/2})$. Sending $m$ to infinity
+gives the expectation bound. Averaging over all permutations shows
+$O_n\ge1/q$ deterministically, so Markov's inequality applied to
+$O_n-1/q$ gives the claimed probability bound.

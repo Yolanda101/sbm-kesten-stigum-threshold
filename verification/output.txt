@@ -1,0 +1,2 @@
+Passed all 1024 support graphs and 243 labelings per graph.
+Both signed and unsigned coefficient tables and all rate bounds passed.

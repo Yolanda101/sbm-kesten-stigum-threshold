@@ -1,0 +1,206 @@
+\section{The degree-dependent window at the Kesten--Stigum boundary}
+\label{sec:ks-window}
+
+Fix \(q\ge2\), allow the connection parameters to vary with \(n\), and
+retain independent uniform community labels. Write \(Q=G(n,d_n/n)\),
+\(r_n=\rho_n/(1-d_n/n)\), \(s=(q-1)^2\), \(\alpha=s/2\), and
+\(K=\exp(-3\alpha/2)\). For \(u>0\) and \(t\in\mathbb R\), define
+\[
+ I_u(t)=\int_0^1 x^{u-1}e^{tx}\,dx .
+\]
+Here \(D\) is the degree cutoff. The window below describes a polynomial
+projection as this cutoff grows.
+
+\paragraph{Theorem (critical window).}
+Suppose \(D\to\infty\), \(D^3/n\to0\), \(0<d_n<n\), and
+\(D\log r_n\to t\in\mathbb R\). Then
+\begin{align}
+ D^{-\alpha}\|\Pi_D L\|_{L^2(Q)}^2
+   &\longrightarrow \frac{K}{\Gamma(\alpha)} I_\alpha(t),
+       \label{eq:window-L}\\
+ nD^{-\alpha-1}\|\Pi_D B_{12}\|_{L^2(Q)}^2
+   &\longrightarrow \frac{2K}{\Gamma(\alpha)} I_{\alpha+1}(t).
+       \label{eq:window-B}
+\end{align}
+For bounded \(d_n\), the window condition is equivalent to
+\(\rho_n=1+t/D+o(D^{-1})\). In particular, at \(\rho_n=1\) with bounded
+\(d_n\), the two limits are \(K/\Gamma(\alpha+1)\) and
+\(sK/\Gamma(\alpha+2)\), respectively.
+
+\paragraph{Proof.}
+For edge sets \(S\) of the complete simple graph on \(n\) vertices, let
+\(m(S)\) be the number of nowhere-zero flows over \(\mathbb Z/q\mathbb Z\)
+for any choice of edge orientations, with \(m(\varnothing)=1\). Define
+\[
+ Z_{n,D}(r)=\sum_{|S|\le D}(r/n)^{|S|}m(S)^2 .
+\]
+The edge Fourier expansion gives \(\|\Pi_D L\|^2=Z_{n,D}(r_n)\).
+A nonzero summand has no vertex of degree one. First consider graphs
+that consist entirely of vertex-disjoint cycles, including the empty
+graph. If \(j\) is the total length, their contribution is
+\((n)_j n^{-j}c_j r^j\), where
+\[
+ \sum_{j\ge0}c_j z^j
+ =\exp\left(\alpha\sum_{\ell\ge3}\frac{z^\ell}{\ell}\right)
+ =(1-z)^{-\alpha}\exp(-\alpha z-\alpha z^2/2).
+\]
+Indeed, a length-\(\ell\) cycle has \(q-1\) flows and \(2\ell\)
+symmetries. The coefficients satisfy
+\[
+ c_j\sim \frac{K}{\Gamma(\alpha)}j^{\alpha-1}.
+\]
+To see this, convolve the coefficients of
+\(H(z)=\exp(-\alpha z-\alpha z^2/2)\) with
+\(b_j=\Gamma(j+\alpha)/(\Gamma(\alpha)\Gamma(j+1))\).
+For fixed \(i\), \(b_{j-i}/b_j\to1\), and this ratio is uniformly bounded
+when \(i\le j/2\). For \(i>j/2\) the ratio is at most polynomial in
+\(j\), while the absolute Taylor coefficients of \(H\) decay geometrically.
+The limit of the convolution divided by \(b_j\) is \(H(1)=K\).
+
+Uniformly for \(j\le D+1\), \((n)_j/n^j=1+O(D^2/n)\) and
+\(r_n^j=\exp(tj/D+o(1))\). Let \(Z^{\rm cyc}_{n,D}\) denote the sum of
+the cycle contributions. Riemann sums give
+\begin{align*}
+ D^{-\alpha} Z^{\rm cyc}_{n,D}(r_n)
+    &\longrightarrow K I_\alpha(t)/\Gamma(\alpha),\\
+ D^{-\alpha-1}(Z^{\rm cyc}_{n,D})'(r_n)
+    &\longrightarrow K I_{\alpha+1}(t)/\Gamma(\alpha).
+\end{align*}
+For \(0<\alpha<1\) the part with \(j\le\varepsilon D\) in the first
+normalized sum is \(O(\varepsilon^\alpha)+o(1)\), which also justifies
+the endpoint of the integral. Replacing \(D\) in either cutoff by
+\(D-1\) or \(D+1\) preserves both limits.
+
+We next estimate the contribution from all other graphs.
+Put aside their pure cycle components. In the remainder let \(k\) be the
+number of edges minus the number of incident vertices. Every remaining
+component has minimum degree two and is not a cycle, so \(k\ge1\).
+Suppressing all degree-two chains produces a multigraph with \(h\) branch
+vertices and \(p=h+k\) paths, with \(1\le h\le2k\) and \(p\le3k\).
+Each component has positive excess, hence there are at most \(k\)
+components. If their number is \(b\), the flow space before imposing
+nonzero edge values has size \(q^{k+b}\), by assigning arbitrary values
+off a spanning forest. This argument also holds for composite \(q\).
+Thus the squared flow count is at most \(q^{4k}\).
+
+There are at most \(n^h/h!\) choices of branch vertices. An ordered,
+oriented list of paths has at most \(h^{2p}\) endpoint lists.
+For positive path lengths summing to \(j\le D\), there are at most
+\(n^{j-p}\) choices of internal labels. Dividing by \(p!\) is valid
+because every admissible simple graph admits at least \(p!\)
+representations from reordering its distinct paths. There are
+\(\binom Dp\) possible length lists over all such \(j\).
+The factor \(n^{-j}\) therefore leaves \(n^{-k}\).
+The window weights \(r_n^j\) are bounded by a constant depending on \(t\)
+for all sufficiently large \(n\). In upper bounds we may sum over the
+disjoint cycle part independently, at a cost \(O_{q,t}(D^\alpha)\)
+by the cycle estimate. Using \(h! \ge (h/e)^h\) and
+\(p!\ge(p/e)^p\),
+\[
+ \frac{h^{2p}}{h!p!}\le e^{h+p}h^{p-h}\le C^k k^k .
+\]
+For \(p\le D\), \(\binom Dp\le(eD/p)^p\le(eD/k)^{3k}\).
+Summing over \(h\) and absorbing \(2k\), \(q^{4k}\), and the fixed
+constants, the non-cycle contribution is at most
+\[
+ O_{q,t}(D^\alpha)
+ \sum_{k=1}^D\left(\frac{C_q D^3}{nk^2}\right)^k
+ =O_{q,t}(D^\alpha D^3/n).
+\]
+Terms with \(p>D\) are absent. The error polynomial has nonnegative
+coefficients, so its derivative at \(r_n\) is bounded by \(D/r_n\)
+times this estimate. Thus \(Z\) and \(Z'\) have the same leading
+asymptotics as the cycle sums, also at cutoffs \(D\pm1\).
+This proves \eqref{eq:window-L}.
+
+For the marked pair \(e\), average the squared Fourier coefficients over
+all \(N=\binom n2\) choices of \(e\). The supports \(S\) omitting \(e\)
+contribute \((n/N)Z'_{n,D+1}(r_n)\), since marking an edge in
+\(S\cup\{e\}\) introduces its edge count. For \(e\in S\), the moment is
+\((q-2)m(S)+(q-1)m(S\setminus\{e\})\), from
+\(T_e^2=(q-2)T_e+(q-1)\).
+At \(r=r_n\), the total contributions from the squares of its two
+summands are, respectively,
+\[
+ U=\frac{(q-2)^2r}{N}Z'_{n,D}(r),\qquad
+ V=\frac{sr}{n}\left(Z_{n,D-1}(r)
+             -\frac{r}{N} Z'_{n,D-1}(r)\right).
+\]
+For \(V\), each support of size \(j\le D-1\) leaves \(N-j\)
+choices of the additional edge. The whole present-edge contribution
+is at most \(2(U+V)\). After multiplying by \(n\) this is
+\(O_{q,t}(D^{\alpha+1}/n+D^\alpha)=o(D^{\alpha+1})\).
+The absent-edge contribution multiplied by \(n\) has the leading
+constant in \eqref{eq:window-B}, since \(n^2/N\to2\).
+\hfill\(\square\)
+
+\paragraph{Consequence for exact-degree pair decisions.}
+Let \(\widehat\sigma\) be a clustering whose final pair coassignment
+indicators are polynomials of degree at most \(D\), conditionally on any
+independent random seed. Let \({\rm ov}\) be its proportion of correctly
+labeled vertices after the best permutation of the \(q\) names. The
+overlap-matrix argument gives
+\[
+ \mathbb E[({\rm ov}-1/q)^2]
+ \le C_q\left(\frac1n+\|\Pi_D B_{12}\|_{L^2(Q)}\right)
+ =O_{q,t}\left(\frac1n+\sqrt{\frac{D^{\alpha+1}}n}\right).
+\]
+Consequently this class cannot weakly recover throughout the window if
+\(D^3=o(n)\) and \(D^{\alpha+1}=o(n)\). At \(t=0\) the ratio
+\(n\|\Pi_D B_{12}\|^2/\|\Pi_D L\|^2\) is asymptotic to
+\(sD/(\alpha+1)\). The norm growth thus distinguishes a marked vertex
+pair from a graph-level likelihood even at the same signal parameter.
+
+\paragraph{The two-community improvement.}
+For \(q=2\), \eqref{eq:window-L} and \eqref{eq:window-B} hold under
+\(D^2=o(n)\), and the same non-recovery consequence holds throughout
+this larger range. Over \(\mathbb Z/2\mathbb Z\), a nowhere-zero flow
+assigns the unique nonzero element to every edge. Conservation requires
+each incident vertex to have even degree. A branch vertex thus has
+degree at least four, whence \(h\le k\) and \(p=h+k\le2k\).
+In the positive-excess estimate one may now use
+\(\binom Dp\le(eD/k)^{2k}\), giving the relative bound
+\[
+ O_t(1)\sum_{k=1}^D\left(\frac{C D^2}{nk}\right)^k
+ =O_t(D^2/n).
+\]
+The cycle factorial estimate and the derivative argument already hold
+for \(D^2=o(n)\). Finally \(\alpha=1/2\), so \(D^{\alpha+1}=o(n)\)
+in the entire stated range.
+
+\paragraph{Why the \(n^{1/3}\) scale appears for \(q\ge3\).}
+Suppose \(D/n^{1/3}\to\kappa\in(0,\infty)\) and \(D\log r_n\to t\).
+A single family of degree-three branch vertices already changes the
+leading constants. Take a theta graph, with three internally disjoint
+paths of lengths at least two joining its two branch vertices, together
+with any disjoint cycle components. Orienting the three paths in the
+same direction, the first two flow values must be nonzero and have
+nonzero sum, and these choices determine the third. Put
+\(\tau=(q-1)(q-2)\). The number of flows on the theta component is
+\(\tau\). With \(j\) total edges the family has \(j-1\) vertices.
+Its contribution to \(Z_{n,D}(r)\) is exactly
+\[
+ \frac1n\sum_{j\le D}\frac{(n)_{j-1}}{n^{j-1}}\,r^j b_j^\theta,
+ \qquad
+ b_j^\theta=[z^j]\frac{\tau^2}{12}
+       \left(\frac{z^2}{1-z}\right)^3
+       \exp\left(\alpha\sum_{\ell\ge3}\frac{z^\ell}{\ell}\right),
+\]
+where the sum starts at \(j=6\). The factor \(12=2\cdot3!\) accounts
+for interchanging the endpoints and ordering the paths. The coefficient
+argument above, now with exponent \(\alpha+3\), gives
+\(b_j^\theta\sim \tau^2 K j^{\alpha+2}/(12\Gamma(\alpha+3))\).
+Since \(D^2/n\to0\), the cycle contribution has the same asymptotic
+as before, while this disjoint family adds a strictly positive amount:
+\begin{align*}
+ \liminf_{n\to\infty}\frac{\|\Pi_D L\|^2}{D^\alpha}
+ &\ge \frac{K I_\alpha(t)}{\Gamma(\alpha)}
+   +\frac{\kappa^3\tau^2 K I_{\alpha+3}(t)}{12\Gamma(\alpha+3)},\\
+ \liminf_{n\to\infty}\frac{n\|\Pi_D B_{12}\|^2}{D^{\alpha+1}}
+ &\ge \frac{2K I_{\alpha+1}(t)}{\Gamma(\alpha)}
+   +\frac{\kappa^3\tau^2 K I_{\alpha+4}(t)}{6\Gamma(\alpha+3)} .
+\end{align*}
+For the second bound it suffices to mark an edge in this family and
+keep only the absent-edge terms of the squared pair norm.
+Thus the two cycle constants cease to describe even the leading term
+at a fixed positive multiple of \(n^{1/3}\) for \(q\ge3\).

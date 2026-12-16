@@ -1,0 +1,62 @@
+The supplied programs use integer counts and rational arithmetic for the
+finite combinatorial checks. The reference output also reports decimal
+approximations to the two limiting integrals.
+
+\paragraph{Cubic and quartic coefficients.}
+Label every half-edge and enumerate perfect matchings. For degree $\ell$
+and $v$ branch vertices, divide the weighted sum by $v!(\ell!)^v$.
+For any resulting multigraph $J=(V,E)$, inclusion--exclusion on the
+edges assigned zero gives
+\[
+ m(J)=\sum_{A\subseteq E}(-1)^{|E|-|A|}
+          q^{|A|-|V|+c(V,A)} .
+\]
+Isolated vertices count towards $c(V,A)$. Squaring this count gives the
+weight in the boundary law. The first two excesses give the following
+exact entries in that series. A cubic kernel with $q=2$ has zero flow
+count, and thus uses a different family of kernels in the binary law.
+\[
+\begin{array}{c|rrr|c}
+ &\multicolumn{3}{c|}{\text{cubic }H_{q,k}}&
+   \text{quartic }H_{2,k}\\
+ k&q=3&q=4&q=5&q=2\\ \hline
+ 1&1/3&3&12&1/8\\
+ 2&11/36&15&177&35/384
+\end{array}
+\]
+
+\paragraph{An independent computation for binary labels.}
+Use two independent copies of the planted labels and let $X_i$ be their
+coordinatewise products in the representation $\{-1,1\}$. At
+degree $j$, the unsigned squared moments are the coefficient of $z^j$ in
+\[
+ \mathbb E_X\prod_{u<v}(1+zX_uX_v).
+\]
+For the signed pair, insert $X_1X_2$ inside the expectation.
+Given $h$ positive spins, let $N=\binom n2$, $M=h(n-h)$, and $J=N-2M$.
+The product equals $(1+z)^{N-M}(1-z)^M$ and the conditional mean of
+$X_1X_2$ is $J/N$. Its coefficients follow from logarithmic differentiation:
+\[
+ (j+1)c_{j+1}=Jc_j-(N-j+1)c_{j-1},\qquad c_{-1}=0,\quad c_0=1 .
+\]
+Average over $h\sim\operatorname{Bin}(n,1/2)$ and apply degree weights
+$(r_n/n)^j$. This computation uses no kernel enumeration. At
+$D=\sqrt n$, $r_n=1$, the normalized graph and signed-pair squared norms
+are as follows.
+\[
+\begin{array}{r|r|rr}
+ n&D&D^{-1/2}\|\Pi_D L\|^2&nD^{-3/2}\|\Pi_D B_{12}\|^2\\\hline
+ 64&8&0.5529337&0.3575852\\
+ 256&16&0.5264000&0.3335153\\
+ 1024&32&0.5133825&0.3215376\\
+ 4096&64&0.5069347&0.3155472\\
+ \multicolumn{2}{r|}{\text{limiting integrals}}&0.5005271&0.3095489
+\end{array}
+\]
+The program also compares every coefficient of both polynomials against
+direct enumeration over all supports through $n=6$. A separate finite
+check for $q=3,n=5$ averages over 243 label vectors for each of 1,024
+supports, including the repeated marked edge. The balanced endpoint check
+in Section~\ref{sec:ks-endpoint} enumerates all actions and true labels.
+Finite checks test identities and normalization. The limiting claims use
+the arguments in Sections~\ref{sec:ks-window} and~\ref{sec:ks-kernel-law}.

@@ -1,0 +1,9 @@
+Binary replica polynomials match all graph supports for n = 3, 4, 5, 6.
+excess 1: cubic weights q=2: 0, q=3: 1/3, q=4: 3, q=5: 12; binary quartic weight 1/8
+excess 2: cubic weights q=2: 0, q=3: 11/36, q=4: 15, q=5: 177; binary quartic weight 35/384
+Binary boundary at D=sqrt(n), r=1; normalized graph and pair squared norms:
+n=  64, D= 8: 0.5529337, 0.3575852
+n= 256, D=16: 0.5264000, 0.3335153
+n=1024, D=32: 0.5133825, 0.3215376
+n=4096, D=64: 0.5069347, 0.3155472
+limiting integrals: 0.5005271, 0.3095489

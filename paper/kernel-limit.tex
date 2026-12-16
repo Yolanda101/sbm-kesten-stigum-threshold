@@ -1,0 +1,139 @@
+\section{The full limit at the first branching scale}
+\label{sec:ks-kernel-law}
+
+At the boundary of the preceding degree range, kernels with arbitrarily
+large fixed excess can contribute. Write \(b=3\) when \(q\ge3\) and
+\(b=2\) when \(q=2\), and suppose
+\[
+ D/n^{1/b}\longrightarrow\kappa\in(0,\infty),
+ \qquad D\log r_n\longrightarrow t\in\mathbb R.
+\]
+For \(q\ge3\), let \(\mathcal K_{q,k}\) consist of all isomorphism types
+of cubic multigraphs on \(2k\) vertices. For \(q=2\), take instead all
+quartic multigraphs on \(k\) vertices. Loops and parallel edges are
+allowed and the multigraphs may be disconnected. For \(k=0\) the only
+type is the empty graph. In both cases a type has \(bk\) edges.
+Represent a multigraph by vertices carrying half-edges paired into edges.
+An automorphism preserves incidence and the pairing. This convention
+counts permutations of parallel edges and both orientations of a loop.
+Let
+\[
+ H_{q,k}=\sum_{J\in\mathcal K_{q,k}}\frac{m(J)^2}
+                   {|\operatorname{Aut}(J)|},\qquad H_{q,0}=1,\qquad
+ w(x)=\begin{cases}
+ e^{tx}, &q\ge3,\\
+ e^{tx-\kappa^2x^2/2},&q=2 .
+ \end{cases}
+\]
+Here \(m(J)\) counts nowhere-zero flows on the multigraph itself.
+
+\paragraph{Theorem (boundary law).}
+With \(\alpha=(q-1)^2/2\) and \(K=\exp(-3\alpha/2)\), the limits are
+\begin{align*}
+ \lim_{n\to\infty}D^{-\alpha}\|\Pi_D L\|^2
+  &=K\sum_{k\ge0}
+  \frac{\kappa^{bk}H_{q,k}}{\Gamma(\alpha+bk)}
+  \int_0^1 x^{\alpha+bk-1}w(x)\,dx,\\
+ \lim_{n\to\infty}nD^{-\alpha-1}\|\Pi_D B_{12}\|^2
+  &=2K\sum_{k\ge0}
+  \frac{\kappa^{bk}H_{q,k}}{\Gamma(\alpha+bk)}
+  \int_0^1 x^{\alpha+bk}w(x)\,dx .
+\end{align*}
+Both series converge absolutely. In the binary case their values simplify
+to
+\begin{align*}
+ \frac{K}{\sqrt\pi}\int_0^1 x^{-1/2}e^{tx-\kappa^2x^2/3}\,dx,
+ \qquad
+ \frac{2K}{\sqrt\pi}\int_0^1 x^{1/2}e^{tx-\kappa^2x^2/3}\,dx ,
+\end{align*}
+respectively.
+
+\paragraph{Proof.}
+First fix the excess \(k\ge1\) of the components other than pure cycles
+and fix their suppressed kernel \(J\). Write \(p\) for its number of edges.
+If the expanded graph, including the cycle components, has \(j\) edges,
+it has \(j-k\) incident vertices. Flow values extend uniquely along a
+chain once its orientation is chosen consistently. Define
+\[
+ A(z)=\exp\left(\alpha\sum_{\ell\ge3}z^\ell/\ell\right),\qquad
+ u_{j,l}(J)=\frac{m(J)^2}{|\operatorname{Aut}(J)|}
+         [z^j]\,A(z)\left(\frac{z^l}{1-z}\right)^p .
+\]
+The contribution from graphs of this type and size is between
+\[
+ n^{-k}\frac{(n)_{j-k}}{n^{j-k}}r_n^j u_{j,3}(J)
+ \quad\text{and}\quad
+ n^{-k}\frac{(n)_{j-k}}{n^{j-k}}r_n^j u_{j,1}(J).
+\]
+Only sizes \(j\ge k\) need be considered. To check the bounds, choose
+a length and an ordered list of fresh internal vertex labels for every
+edge of a fixed representative of \(J\), with an orientation chosen
+in advance, and assign distinct labels to all branch vertices.
+Add the vertex-disjoint cycles using the cycle generating series.
+The resulting simple graphs have exactly \(|\operatorname{Aut}(J)|\)
+representations in the kernel portion. Suppression recovers the
+half-edge structure and each identification with the fixed representative
+determines these lists uniquely. A loop of a simple expansion contains
+at least two distinct internal vertices, so reversing it gives a second
+representation. Lengths at least three always give simple expansions.
+Allowing all positive lengths includes every valid expansion and adds
+some invalid ones, which have nonnegative weight. This proves the
+coefficient squeeze. For \(k=0\), the formula is exact with \(p=0\)
+and \(m(J)=|\operatorname{Aut}(J)|=1\).
+
+If \(m(J)>0\), for each \(l\in\{1,3\}\) the coefficient
+\(u_{j,l}(J)\) is asymptotic to
+\[
+ \frac{m(J)^2 K}{|\operatorname{Aut}(J)|\,\Gamma(\alpha+p)}
+ j^{\alpha+p-1}.
+\]
+Indeed the generating function apart from its constant is
+\(z^{lp}\exp(-\alpha z-\alpha z^2/2)(1-z)^{-(\alpha+p)}\).
+All coefficients vanish if \(m(J)=0\).
+For fixed \(k\) and \(j\le D+1\), expansion of
+\(\sum_{i=0}^{j-k-1}\log(1-i/n)\) gives, uniformly for feasible sizes,
+\[
+ \frac{(n)_{j-k}}{n^{j-k}}=
+ \begin{cases}
+  1+o(1), &q\ge3,\\
+  \exp(-\kappa^2(j/D)^2/2)+o(1),&q=2 .
+ \end{cases}
+\]
+The error in the logarithm beyond its linear term is \(O(D^3/n^2)=o(1)\).
+The two coefficient bounds thus yield the same normalized Riemann sum.
+There are finitely many kernel types at fixed \(k\). Those with \(p<bk\)
+have normalized size \(O_{q,k,t}(D^p/n^k)=o(1)\). Equality \(p=bk\)
+forces every branch vertex to have degree three for \(q\ge3\), or degree
+four for \(q=2\), by the degree-sum identity. These are exactly the types
+in \(\mathcal K_{q,k}\) that can have nonzero contribution. Since
+\(D^{bk}/n^k\to\kappa^{bk}\), their contributions give the claimed
+\(k\)-th term of the first series. For \(Z'_{n,D+1}\) the extra
+factor \(j/r_n\), after division by \(D\), inserts \(x\) in the integral.
+The single change in the cutoff does not change this limit.
+
+To pass from fixed \(k\) to the whole series, the path enumeration of
+Section~\ref{sec:ks-window} bounds each normalized contribution by
+a constant times
+\[
+ \left(\frac{C_q D^b}{n k^{b-1}}\right)^k .
+\]
+This has a summable majorant independent of \(n\) for every finite
+\(\kappa\). The cycle sum used in this bound remains \(O_{q,t}(D^\alpha)\)
+at the binary boundary because the falling factorial is at most one.
+The derivative after division by \(D\) obeys the same majorant up to a
+bounded factor. The present-edge part of the pair norm remains negligible
+by the estimates for \(U,V\) in Section~\ref{sec:ks-window}.
+Dominated convergence now proves the two series expressions.
+
+For \(q=2\), every quartic kernel has exactly one nowhere-zero flow.
+Pair \(4k\) distinct half-edges in blocks of four. Relabeling the \(k\)
+blocks and permuting their four half-edges acts on these pairings, with
+stabilizer equal to the kernel automorphism group. Orbit-stabilizer gives
+\[
+ H_{2,k}=\frac{(4k-1)!!}{k!(4!)^k},\qquad
+ \frac{H_{2,k}}{\Gamma(2k+1/2)}=\frac{1}{\sqrt\pi\,6^k k!}.
+\]
+The identity also holds at \(k=0\) with \((-1)!!=1\).
+Summing the nonnegative terms under the integral contributes a factor
+\(\exp(\kappa^2x^2/6)\), giving the stated binary formulas.
+\hfill\(\square\)
